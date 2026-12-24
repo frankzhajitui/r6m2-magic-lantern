@@ -2,19 +2,24 @@
 
 **Unofficial / experimental port.** Not affiliated with the official Magic Lantern project. Use entirely at your own risk — loading code from a `BOOTDISK` card can leave the camera in a state that requires service.
 
-## Status — bootable (2026-12-22)
+Bootable build for the **Canon EOS R6 Mark II** on firmware **1.6.0** (`0x829A29EC`).
 
-This repository contains a **bootable** Magic Lantern build for the **Canon EOS R6 Mark II** on firmware **1.6.0** (`0x829A29EC`).
+Download: **`r6m2-ml-2026-12-24.zip`**
 
-Download: **`r6m2-ml-2026-12-22.zip`**
+## Feature status
 
-Modules that load and initialize on-camera:
+**Working**
 
-- `shutter.mo` — custom electronic-shutter sound (RAM-only pointer-swap into the AudioSE context; restored on power-off)
-- `lua.mo` — Lua scripting (scripts in `ML/SCRIPTS/`)
-- `doom.mo` — Doom game (requires your own `DOOM1.WAD`, not included)
+- **Screenshot** — Debug → "Screenshot - 10s": ML graphics + FaceYuv live view → `VRAMx.BMP` on the card.
+- **Custom electronic-shutter sound** (`shutter.mo`, RAM-only pointer-swap; restored on power-off).
+- **Lua scripting** (`lua.mo`, scripts in `ML/SCRIPTS/`).
+- **Doom game** (`doom.mo`, requires your own `DOOM1.WAD` — not included).
+- **LiveView overlays** — Global Draw, Spotmeter, False color, Waveform, Vectorscope, Cropmarks (FaceYuv-based).
 
-A Chinese UI build is included in `ML/ZH/`.
+**In development**
+
+- **Screen recording** (录屏) — not done yet.
+- **Raw video** (raw视频) — `crmraw.mo` / `crmprobe.mo` are experimental.
 
 ## Install
 
@@ -24,12 +29,13 @@ A Chinese UI build is included in `ML/ZH/`.
 
 ## Recovery
 
-Remove the card / disable `BOOTDISK` and reboot. The shutter-sound swap is RAM-only and is restored by a normal power cycle.
+Remove the card / disable `BOOTDISK` and reboot.
 
 ## History
 
-- `r6m2-ml-2026-12-22.zip` — the bootable build (this update).
-- `r6m2-fw-port-2026-12-18.zip` — the earlier research snapshot (non-bootable skeleton + notes).
+- `r6m2-ml-2026-12-24.zip` — screenshot enabled; raw video modules (experimental).
+- `r6m2-ml-2026-12-22.zip` — first bootable build (shutter/lua/doom).
+- `r6m2-fw-port-2026-12-18.zip` — research snapshot (non-bootable).
 
 ## Warning
 
